@@ -1,0 +1,65 @@
+# ── Сборка и кэш (восстанавливается командой npm run build) ──
+dist/
+.astro/
+.cache/
+*.tsbuildinfo
+
+# ── Зависимости ──
+node_modules/
+
+# ── Логи и отчёты сборки ──
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ── Переменные окружения и секреты ──
+.env
+.env.*
+*.env
+.env.local
+.env.*.local
+secret*
+secrets/
+credentials*
+*.secret
+*.kdbx
+
+# ── SSH-ключи, сертификаты, пароли ──
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+id_ed25519*
+id_ecdsa*
+.ssh/
+known_hosts
+.git-credentials
+.netrc
+*.ovpn
+
+# ── Инфраструктура (IP сервера, SSH-параметры, пути к сайту на сервере) ──
+deploy.sh
+deploy*.sh
+sync-github.sh
+sync-*.sh
+*.local.sh
+redirects-nginx.conf
+*.local.conf
+SERVER-INFO*.md
+deploy-info*.md
+
+# ── ОС и редакторы ──
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Claude Code (локально)
+.claude/

@@ -1,0 +1,98 @@
+---
+// Генерируемые комментарии к фильму/сериалу: вопрос «где посмотреть»
+// и ответ другого пользователя со ссылкой на SeriesCast (та же ссылка, что в кнопках).
+interface Props {
+  seed: string; // slug — для стабильного выбора вариантов между сборками
+  watchUrl: string; // ссылка на SeriesCast из кнопок «Смотреть онлайн»
+  kind: 'фильм' | 'сериал';
+}
+
+const { seed, watchUrl, kind } = Astro.props;
+
+function hash(str: string): number {
+  let h = 0;
+  for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) | 0;
+  return Math.abs(h);
+}
+const h = hash(seed);
+const pick = (arr: string[], offset: number) => arr[(h + offset) % arr.length];
+
+const names = ['Дмитрий', 'Алексей', 'Мария', 'Ольга', 'Сергей', 'Анна', 'Иван', 'Екатерина', 'Никита', 'Дарья', 'Артём', 'Виктория'];
+
+const questions = [
+  `О, крутой ${kind}! А где посмотреть в сети?`,
+  `Давно хотел посмотреть этот ${kind}. Кто подскажет, где он есть онлайн?`,
+  `Слышал много хорошего. На каком сервисе сейчас можно глянуть?`,
+  `Где смотреть? На Кинопоиске только по подписке((`,
+  `Классный трейлер. Есть где-нибудь в сети бесплатно?`,
+  `Помню, смотрел раньше — огонь. Сейчас где-то можно найти?`,
+];
+
+const answers = [
+  { before: 'Вот тут без рекламы: ', link: 'SeriesCast', after: ' — сам там смотрю, качество отличное.' },
+  { before: 'Я смотрел здесь: ', link: 'SeriesCast', after: '. Регистрация за минуту, 3 дня бесплатно дают.' },
+  { before: 'Тут есть: ', link: 'SeriesCast', after: ' — работает без VPN, карта не нужна.' },
+  { before: 'Смотри тут: ', link: 'SeriesCast', after: '. Мне больше всего зашло, новинки быстро появляются.' },
+];
+
+const opinions = [
+  'Посмотрел на выходных — не оторваться, советую!',
+  'Один из лучших, что видел в последнее время. 10/10.',
+  'Всем рекомендую, картинка и звук на уровне.',
+  'Прям залип, посмотрел почти не отрываясь.',
+  'Давно так не затягивало. Рекомендую к просмотру!',
+];
+
+const dates = ['сегодня', 'вчера', '2 дня назад', '3 дня назад', 'неделю назад'];
+
+const qName = pick(names, 0);
+const aName = pick(names, 5);
+const oName = pick(names, 10);
+const question = pick(questions, h % questions.length);
+const answer = pick(answers, (h >> 3) % answers.length);
+const opinion = pick(opinions, (h >> 5) % opinions.length);
+// ответ всегда «новее» вопроса
+const qDateIdx = 1 + (h >> 2) % 3; // 1..3
+const qDate = dates[qDateIdx];
+const aDate = dates[qDateIdx - 1];
+const oDate = pick(dates, (h >> 4) % dates.length);
+---
+
+<section class="comments">
+  <h2>Комментарии</h2>
+
+  <div class="comment">
+    <div class="comment-avatar">{qName[0]}</div>
+    <div class="comment-body">
+      <div class="comment-head">
+        <span class="comment-name">{qName}</span>
+        <span class="comment-date">{qDate}</span>
+      </div>
+      <p>{question}</p>
+    </div>
+  </div>
+
+  <div class="comment reply">
+    <div class="comment-avatar">{aName[0]}</div>
+    <div class="comment-body">
+      <div class="comment-head">
+        <span class="comment-name">{aName}</span>
+        <span class="comment-date">{aDate}</span>
+      </div>
+      <p>
+        {answer.before}<a href={watchUrl} target="_blank" rel="noopener noreferrer nofollow">{answer.link}</a>{answer.after}
+      </p>
+    </div>
+  </div>
+
+  <div class="comment">
+    <div class="comment-avatar">{oName[0]}</div>
+    <div class="comment-body">
+      <div class="comment-head">
+        <span class="comment-name">{oName}</span>
+        <span class="comment-date">{oDate}</span>
+      </div>
+      <p>{opinion}</p>
+    </div>
+  </div>
+</section>

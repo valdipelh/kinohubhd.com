@@ -1,0 +1,242 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbJsonLd from '../../components/BreadcrumbJsonLd.astro';
+
+const telegramBotUrl = 'https://t.me/vseserialirubot';
+
+const methods = [
+  {
+    num: '1',
+    icon: '📺',
+    title: 'Напишите название сериала',
+    desc: 'Например: «Во все тяжкие». Если помните хотя бы часть названия — этого достаточно.',
+  },
+  {
+    num: '2',
+    icon: '📝',
+    title: 'Опишите сюжет или персонажей',
+    desc: 'Например: «учитель химии варит мет». Подойдут любые детали: герои, место действия, жанр.',
+  },
+  {
+    num: '3',
+    icon: '🎥',
+    title: 'Пришлите ссылку на Instagram Reels',
+    desc: 'ИИ распознает сериал по видео — просто скопируйте ссылку на Reels и отправьте боту.',
+  },
+];
+
+const features = [
+  { icon: '📺', title: 'По названию', desc: 'Если помните хотя бы часть названия' },
+  { icon: '📝', title: 'По описанию сюжета', desc: 'Расскажите, о чём сериал' },
+  { icon: '👥', title: 'По персонажам', desc: 'Опишите главных героев' },
+  { icon: '🎬', title: 'По сценам и диалогам', desc: 'Вспомнили фразу или момент?' },
+  { icon: '🎥', title: 'По видео из Reels', desc: 'Просто пришлите ссылку' },
+];
+
+const faq = [
+  {
+    q: 'Как найти сериал, если не помнишь название?',
+    a: 'Просто опишите сюжет, персонажей или ключевые моменты сериала в Telegram-боте. ИИ проанализирует ваше описание и найдёт подходящие варианты. Можно также прислать ссылку на Instagram Reels с фрагментом сериала.',
+  },
+  {
+    q: 'Можно ли найти сериал по описанию сюжета?',
+    a: 'Да, это один из основных способов поиска. Опишите сюжет, главных героев, место действия или любые детали, которые помните. Чем больше деталей, тем точнее будет результат.',
+  },
+  {
+    q: 'Можно ли узнать сериал по сцене или видео?',
+    a: 'Конечно! Пришлите ссылку на Instagram Reels или опишите конкретную сцену, диалог или визуальный момент. ИИ распознаёт сериалы по видео и визуальным признакам.',
+  },
+  {
+    q: 'Работает ли поиск по Reels?',
+    a: 'Да, поиск по Instagram Reels полностью работает. Просто скопируйте ссылку на Reels и отправьте боту. Система автоматически распознаёт сериал по видео.',
+  },
+  {
+    q: 'Это бесплатно?',
+    a: 'Да, поиск сериалов полностью бесплатный. Просто перейдите в Telegram-бота и начните поиск — никаких подписок или оплаты не требуется.',
+  },
+];
+---
+
+<BaseLayout
+  title="Как найти сериал по описанию, если не помнишь название | kinohubhd.com"
+  description="Не можешь вспомнить название сериала? Опиши сюжет, персонажей или пришли Reels — ИИ-бот в Telegram поможет найти сериал бесплатно. Пошаговая инструкция."
+>
+  <div class="container" style="padding: 40px 0;">
+    <div class="breadcrumbs">
+      <a href="/">Главная</a>
+      <span class="sep">/</span>
+      <span>Как найти сериал</span>
+    </div>
+
+    <div style="max-width: 760px;">
+      <h1 style="font-size: 2rem; font-weight: 800; margin-bottom: 8px;">
+        Что за сериал? Как найти сериал по описанию
+      </h1>
+      <p style="color: var(--text-muted); margin-bottom: 24px; font-size: 1.1rem;">
+        Не можешь вспомнить название? Опиши сюжет, персонажей или скинь Instagram Reels — ИИ поможет найти сериал.
+      </p>
+
+      <a
+        href={telegramBotUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="promo-link"
+        style="display: inline-block; font-size: 1.05rem; padding: 14px 28px; margin-bottom: 40px;"
+      >
+        &#129302; Найти сериал через Telegram-бота
+      </a>
+
+      <!-- Методы поиска -->
+      <h2 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 24px;">Способы найти сериал</h2>
+
+      <div class="steps-list">
+        {methods.map(m => (
+          <div class="step-item">
+            <div class="step-num">{m.num}</div>
+            <div class="step-content">
+              <h3>{m.icon} {m.title}</h3>
+              <p>{m.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Что умеет бот -->
+      <h2 style="font-size: 1.3rem; font-weight: 700; margin: 40px 0 24px;">Что умеет Telegram-бот</h2>
+
+      <div class="feature-grid">
+        {features.map(f => (
+          <div class="feature-card">
+            <div class="feature-icon">{f.icon}</div>
+            <h3>{f.title}</h3>
+            <p>{f.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- Каталог -->
+      <div class="promo" style="margin: 40px 0;">
+        <h3>Или ищите в каталоге сериалов</h3>
+        <p>В каталоге kinohubhd.com собраны тысячи сериалов с описаниями, рейтингами Кинопоиска и IMDb и ссылками, где смотреть онлайн.</p>
+        <a href="/serials/" class="btn">&#9654; Открыть каталог сериалов</a>
+      </div>
+
+      <!-- FAQ -->
+      <h2 style="font-size: 1.3rem; font-weight: 700; margin: 40px 0 24px;">Часто задаваемые вопросы</h2>
+
+      <div class="faq-list">
+        {faq.map(item => (
+          <div class="faq-item">
+            <h3>{item.q}</h3>
+            <p>{item.a}</p>
+          </div>
+        ))}
+      </div>
+
+      <a
+        href={telegramBotUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="promo-link"
+        style="display: inline-block; font-size: 1.05rem; padding: 14px 28px; margin-top: 16px;"
+      >
+        &#9654; Не помнишь название? Найдём сериал
+      </a>
+
+      <!-- SEO -->
+      <section style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--border);">
+        <div class="seo-text">
+          <h2>Как найти сериал, если забыл название</h2>
+          <p>Сериалы часто путаются в памяти: помнишь героя, пару сцен или музыку из титров, а название — нет. Самый быстрый способ решить проблему — описать всё, что вспоминается, Telegram-боту с ИИ: сюжет, персонажей, отдельные фразы или место действия. ИИ сопоставит детали с описаниями тысяч сериалов и предложит варианты.</p>
+          <p>Отдельный способ — поиск по видео: если вам попался фрагмент сериала в Instagram Reels, просто пришлите ссылку боту — система распознает сериал по кадрам. А если вы просто выбираете, что посмотреть, загляните в <a href="/serials/">каталог сериалов</a> и <a href="/collections/">подборки</a> на kinohubhd.com: там собраны сериалы с рейтингами, описаниями и ссылками на сервисы, где их можно смотреть.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<BreadcrumbJsonLd
+  items={[
+    { name: 'Главная', url: '/' },
+    { name: 'Как найти сериал', url: '/how-to-find-series/' },
+  ]}
+/>
+
+<style>
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+
+  .feature-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 16px;
+    text-align: center;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .feature-card:hover {
+    border-color: var(--accent);
+    background: var(--bg-card-hover);
+  }
+
+  .feature-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+
+  .feature-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .feature-card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .faq-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+  }
+
+  .faq-item h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--accent);
+  }
+
+  .faq-item p {
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-size: 0.95rem;
+  }
+</style>
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(item => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+})} />

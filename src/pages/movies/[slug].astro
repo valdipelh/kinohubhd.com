@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WatchLinks from '../../components/WatchLinks.astro';
+import Comments from '../../components/Comments.astro';
+import BreadcrumbJsonLd from '../../components/BreadcrumbJsonLd.astro';
+import { getMovies, generateLinks, getCollectionsFor, slugify } from '../../utils/data';
+
+export function getStaticPaths() {
+  const movies = getMovies();
+  return movies.map(m => ({
+    params: { slug: m.slug },
+    props: { movie: m },
+  }));
+}
+
+const { movie } = Astro.props;
+const links = generateLinks(movie, 'movie');
+const seriescastLink = links.find(l => l.label === 'SeriesCast')!;
+const title = movie.ru_title;
+const description = movie.overview
+  ? movie.overview.slice(0, 160)
+  : `Смотреть ${movie.ru_title} онлайн. Ссылки на SeriesCast, Кинопоиск и другие сервисы.`;
+
+const pageUrl = new URL(`/movies/${movie.slug}/`, Astro.site).href;
+const sameAs = [
+  movie.kp_id ? `https://www.kinopoisk.ru/film/${movie.kp_id}/` : null,
+  movie.imdb_id ? `https://www.imdb.com/title/${movie.imdb_id}/` : null,
+].filter(Boolean);
+const collectionTitles = getCollectionsFor('movie', movie.id).slice(0, 8);
+---
+
+<BaseLayout
+  title={`${title} — смотреть онлайн | kinohubhd.com`}
+  description={description}
+  image={movie.poster || '/og-default.png'}
+  ogType="video.movie"
+>
+  <div class="detail container">
+    <div class="breadcrumbs">
+      <a href="/">Главная</a>
+      <span class="sep">/</span>
+      <a href="/movies/">Фильмы</a>
+      <span class="sep">/</span>
+      <span>{title}</span>
+    </div>
+
+    {movie.backdrop && (
+      <div class="detail-backdrop">
+        <img src={movie.backdrop} alt={title} loading="eager" />
+      </div>
+    )}
+
+    <div class="detail-content">
+      <div class="detail-poster">
+        <img src={movie.poster || '/logo/Кинопоиск HD.png'} alt={title} loading="eager" />
+      </div>
+
+      <div class="detail-info">
+        <h1>{title}</h1>
+        {movie.origin_title && <div class="origin-title">{movie.origin_title}</div>}
+
+        <div class="detail-ratings">
+          {movie.kp_rating && (
+            <div class="rating-badge">
+              <span class="label">Кинопоиск</span>
+              {movie.kp_rating}
+            </div>
+          )}
+          {movie.imdb_rating && (
+            <div class="rating-badge">
+              <span class="label">IMDb</span>
+              {movie.imdb_rating}
+            </div>
+          )}
+        </div>
+
+        {movie.overview && <p class="detail-overview">{movie.overview}</p>}
+
+        <WatchLinks links={links} />
+      </div>
+    </div>
+
+    {collectionTitles.length > 0 && (
+      <section class="detail-collections">
+        <h2>В подборках</h2>
+        <div class="collection-chips">
+          {collectionTitles.map(t => (
+            <a href={`/collections/${slugify(t)}/`} class="chip">{t}</a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- SeriesCast promo -->
+    <div class="promo">
+      <h3>Бесплатный пробный период на SeriesCast</h3>
+      <p>Подключи Telegram-бота и смотри «{title}» бесплатно 3 дня. Без карты, без VPN.</p>
+      <a href="/seriescast/" class="btn">&#9654; Как подключить</a>
+    </div>
+
+    <Comments seed={movie.slug} watchUrl={seriescastLink.url} kind="фильм" />
+  </div>
+</BaseLayout>
+
+<BreadcrumbJsonLd
+  items={[
+    { name: 'Главная', url: '/' },
+    { name: 'Фильмы', url: '/movies/' },
+    { name: title, url: `/movies/${movie.slug}/` },
+  ]}
+/>
+
+<script
+  type="application/ld+json"
+  set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Movie',
+    name: title,
+    ...(movie.origin_title ? { alternateName: movie.origin_title } : {}),
+    ...(movie.overview ? { description: movie.overview } : {}),
+    ...(movie.poster ? { image: movie.poster } : {}),
+    url: pageUrl,
+    ...(sameAs.length > 0 ? { sameAs } : {}),
+  })}
+/>

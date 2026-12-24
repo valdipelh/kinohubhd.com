@@ -1,0 +1,242 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbJsonLd from '../../components/BreadcrumbJsonLd.astro';
+
+const telegramBotUrl = 'https://t.me/vseserialirubot';
+
+const methods = [
+  {
+    num: '1',
+    icon: '🎬',
+    title: 'Напишите название фильма',
+    desc: 'Например: «Интерстеллар». Если помните хотя бы часть названия — этого достаточно.',
+  },
+  {
+    num: '2',
+    icon: '📝',
+    title: 'Опишите сюжет',
+    desc: 'Например: «фильм про космонавтов и чёрную дыру». Подойдут любые детали: персонажи, место действия, жанр.',
+  },
+  {
+    num: '3',
+    icon: '📱',
+    title: 'Пришлите ссылку на Instagram Reels',
+    desc: 'ИИ распознает фильм по видео — просто скопируйте ссылку на Reels и отправьте боту.',
+  },
+];
+
+const features = [
+  { icon: '🎬', title: 'По названию', desc: 'Просто напишите название фильма' },
+  { icon: '📝', title: 'По описанию сюжета', desc: 'Опишите, что помните о фильме' },
+  { icon: '👤', title: 'По актёрам', desc: 'Укажите актёров, которых помните' },
+  { icon: '🎞️', title: 'По сценам', desc: 'Опишите запомнившиеся сцены' },
+  { icon: '📱', title: 'По видео из Reels', desc: 'Пришлите ссылку на Reels — распознаем фильм' },
+];
+
+const faq = [
+  {
+    q: 'Как найти фильм, если не помнишь название?',
+    a: 'Просто опишите сюжет, актёров или пришлите ссылку на Instagram Reels в Telegram-боте. ИИ проанализирует информацию и поможет найти нужный фильм или сериал.',
+  },
+  {
+    q: 'Можно ли найти фильм по описанию сюжета?',
+    a: 'Да! Опишите всё, что помните: сюжет, персонажей, место действия, жанр. Чем больше деталей, тем точнее будет результат поиска.',
+  },
+  {
+    q: 'Можно ли узнать фильм по видео или Reels?',
+    a: 'Да, это одна из новых возможностей! Просто пришлите ссылку на Instagram Reels в Telegram-боте, и ИИ распознает фильм по видео.',
+  },
+  {
+    q: 'Это бесплатно?',
+    a: 'Да, поиск фильмов полностью бесплатный. Просто откройте Telegram-бота и начните поиск. Также вы можете воспользоваться каталогом фильмов на нашем сайте.',
+  },
+  {
+    q: 'Нужно ли регистрироваться?',
+    a: 'Нет, регистрация не требуется. Просто откройте бота в Telegram и начните искать фильмы.',
+  },
+];
+---
+
+<BaseLayout
+  title="Как найти фильм по описанию, если не помнишь название | kinohubhd.com"
+  description="Не можешь вспомнить название фильма? Опиши сюжет, актёров или пришли Reels — ИИ-бот в Telegram поможет найти фильм бесплатно. Пошаговая инструкция."
+>
+  <div class="container" style="padding: 40px 0;">
+    <div class="breadcrumbs">
+      <a href="/">Главная</a>
+      <span class="sep">/</span>
+      <span>Как найти фильм</span>
+    </div>
+
+    <div style="max-width: 760px;">
+      <h1 style="font-size: 2rem; font-weight: 800; margin-bottom: 8px;">
+        Что за фильм? Как найти фильм по описанию
+      </h1>
+      <p style="color: var(--text-muted); margin-bottom: 24px; font-size: 1.1rem;">
+        Не можешь вспомнить название? Опиши сюжет, актёров или скинь Instagram Reels — ИИ поможет найти фильм.
+      </p>
+
+      <a
+        href={telegramBotUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="promo-link"
+        style="display: inline-block; font-size: 1.05rem; padding: 14px 28px; margin-bottom: 40px;"
+      >
+        &#129302; Найти фильм через Telegram-бота
+      </a>
+
+      <!-- Методы поиска -->
+      <h2 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 24px;">Способы найти фильм</h2>
+
+      <div class="steps-list">
+        {methods.map(m => (
+          <div class="step-item">
+            <div class="step-num">{m.num}</div>
+            <div class="step-content">
+              <h3>{m.icon} {m.title}</h3>
+              <p>{m.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Что умеет бот -->
+      <h2 style="font-size: 1.3rem; font-weight: 700; margin: 40px 0 24px;">Что умеет Telegram-бот</h2>
+
+      <div class="feature-grid">
+        {features.map(f => (
+          <div class="feature-card">
+            <div class="feature-icon">{f.icon}</div>
+            <h3>{f.title}</h3>
+            <p>{f.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- Каталог -->
+      <div class="promo" style="margin: 40px 0;">
+        <h3>Или ищите в каталоге фильмов</h3>
+        <p>В каталоге kinohubhd.com собраны тысячи фильмов с описаниями, рейтингами Кинопоиска и IMDb и ссылками, где смотреть онлайн.</p>
+        <a href="/movies/" class="btn">&#9654; Открыть каталог фильмов</a>
+      </div>
+
+      <!-- FAQ -->
+      <h2 style="font-size: 1.3rem; font-weight: 700; margin: 40px 0 24px;">Часто задаваемые вопросы</h2>
+
+      <div class="faq-list">
+        {faq.map(item => (
+          <div class="faq-item">
+            <h3>{item.q}</h3>
+            <p>{item.a}</p>
+          </div>
+        ))}
+      </div>
+
+      <a
+        href={telegramBotUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="promo-link"
+        style="display: inline-block; font-size: 1.05rem; padding: 14px 28px; margin-top: 16px;"
+      >
+        &#9654; Что за фильм? Напиши, что помнишь
+      </a>
+
+      <!-- SEO -->
+      <section style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--border);">
+        <div class="seo-text">
+          <h2>Как найти фильм, если забыл название</h2>
+          <p>Каждый хотя бы раз сталкивался с ситуацией: в памяти крутится сцена из фильма, а название никак не вспоминается. Есть несколько способов решить эту задачу. Самый быстрый — описать всё, что помните, Telegram-боту с ИИ: сюжет, актёров, персонажей, место действия или отдельные фразы. ИИ проанализирует описание и предложит подходящие варианты.</p>
+          <p>Отдельно стоит поиск по видео: если вам попался фрагмент фильма в Instagram Reels, просто пришлите ссылку боту — система распознает фильм по кадрам. А если вы ищете не конкретный фильм, а что посмотреть вечером, загляните в <a href="/movies/">каталог фильмов</a> и <a href="/collections/">подборки</a> на kinohubhd.com: там собраны фильмы с рейтингами, описаниями и ссылками на сервисы, где их можно смотреть.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<BreadcrumbJsonLd
+  items={[
+    { name: 'Главная', url: '/' },
+    { name: 'Как найти фильм', url: '/how-to-find-film/' },
+  ]}
+/>
+
+<style>
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+
+  .feature-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 16px;
+    text-align: center;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .feature-card:hover {
+    border-color: var(--accent);
+    background: var(--bg-card-hover);
+  }
+
+  .feature-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+
+  .feature-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .feature-card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .faq-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+  }
+
+  .faq-item h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--accent);
+  }
+
+  .faq-item p {
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-size: 0.95rem;
+  }
+</style>
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(item => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+})} />
