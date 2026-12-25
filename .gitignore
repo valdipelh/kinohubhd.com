@@ -63,3 +63,8 @@ Thumbs.db
 
 # Claude Code (локально)
 .claude/
+
+# Данные каталога — не коммитить, подкладываются при сборке/деплое
+/data/movies.csv
+/data/serials.csv
+/data/collections.csv
